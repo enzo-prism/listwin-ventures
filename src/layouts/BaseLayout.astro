@@ -1,4 +1,5 @@
 ---
+import PrismSignature from "../components/PrismSignature.astro";
 import '../styles/global.css';
 import SiteNavigation from '../components/SiteNavigation.astro';
 import SharePanel from '../components/SharePanel.astro';
@@ -368,6 +369,7 @@ const showSharePanel = shareEnabledPaths.has(pathname);
               </a>
             </div>
           </div>
+          <PrismSignature />
         </div>
       </footer>
     </div>
