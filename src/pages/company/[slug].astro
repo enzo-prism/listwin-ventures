@@ -203,7 +203,7 @@ const siblingTitle = isPhilanthropy ? 'More from the <em>community</em>' : 'More
       <div class="mt-10 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" data-reveal-stagger="70">
         {siblings.map((sibling) => (
           <div data-reveal>
-            <LogoTile asset={sibling.asset} label={sibling.asset.name} sublabel={sibling.group} href={sibling.href} size="sm" />
+            <LogoTile asset={sibling.asset} label={sibling.asset.name} sublabel={sibling.group} href={sibling.href} size="sm" class="h-full" />
           </div>
         ))}
       </div>

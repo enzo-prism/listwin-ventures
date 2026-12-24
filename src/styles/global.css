@@ -379,6 +379,13 @@
     padding: 0.45rem 0.95rem;
     font-size: 0.85rem;
   }
+  /* Fingers need 44px; a mouse does not. */
+  @media (pointer: coarse) {
+    .btn-sm,
+    a.chip {
+      min-height: 2.75rem;
+    }
+  }
   .btn-primary {
     background: var(--foreground);
     color: var(--background);
@@ -417,6 +424,20 @@
   }
   .btn-ink:hover {
     background: var(--muted);
+  }
+
+  /* Grows the touch area of a small text link to 44px without moving anything around it. */
+  .tap-area,
+  .link-arrow {
+    position: relative;
+  }
+  .tap-area::before,
+  .link-arrow::before {
+    content: '';
+    position: absolute;
+    inset: 50% -0.25rem auto;
+    height: 2.75rem;
+    transform: translateY(-50%);
   }
 
   .link-arrow {
@@ -470,15 +491,16 @@
     background: var(--card);
     box-shadow: var(--shadow-soft);
   }
+  /* Lifts with `translate`, not `transform`: scroll reveals own `transform` on the same elements. */
   .card-hover {
     transition:
-      transform 500ms var(--ease-out-expo),
+      translate 500ms var(--ease-out-expo),
       box-shadow 500ms var(--ease-out-expo),
       border-color 300ms;
   }
   .card-hover:hover,
   .card-hover:focus-within {
-    transform: translateY(-4px);
+    translate: 0 -4px;
     box-shadow: var(--shadow-lift);
     border-color: color-mix(in oklab, var(--foreground) 16%, var(--border));
   }
@@ -748,11 +770,15 @@
     opacity: 0;
     transform: translate3d(0, 28px, 0);
     filter: blur(6px);
+    /* The last three belong to .card-hover, which often shares the element; they never wait for the
+       stagger delay. */
     transition:
-      opacity 900ms var(--ease-out-expo),
-      transform 1100ms var(--ease-out-expo),
-      filter 900ms var(--ease-out-expo);
-    transition-delay: var(--reveal-delay, 0ms);
+      opacity 900ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+      transform 1100ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+      filter 900ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+      translate 500ms var(--ease-out-expo),
+      box-shadow 500ms var(--ease-out-expo),
+      border-color 300ms;
   }
   html.motion-ready [data-reveal='fade'] {
     transform: none;
@@ -836,7 +862,9 @@
   animation-duration: 380ms;
   animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 }
-.site-header {
+/* On the bar itself, not its parent: a named parent becomes the backdrop root, and the bar's frosted
+   blur would then see nothing behind it and let page text show through the nav. */
+.header-bar {
   view-transition-name: site-header;
 }
 @media (prefers-reduced-motion: reduce) {

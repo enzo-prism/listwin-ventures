@@ -67,6 +67,10 @@ words to inline links that started on a new line ("founded the<a>Canary…"). Ke
 - `.section-lv` / `.section-tight` — vertical rhythm for top-level sections.
 - `.hairline` — gradient divider.
 
+- Horizontal tracks that bleed to the edge (the home timeline, the 4AG gallery) use one gutter
+  variable for both `padding-inline` and `scroll-padding-inline`, set to the `.container-lv` gutters,
+  so the first item lines up with the heading above it.
+
 `BaseLayout` no longer wraps pages in a container: **each page owns its full-bleed sections**.
 
 ## Components
@@ -89,6 +93,20 @@ Utility classes: `.btn` + `.btn-primary` (ink) / `.btn-secondary` (outlined card
 (+ `.is-dark`); `.media-frame` (+ `.zoom-media` slow zoom on hover); `.field` + `.field-label` for
 form controls; `.aurora`, `.grid-lines`; `.marquee` + `.marquee-track`; `.video-frame`; `.stat-num`.
 
+**Cropped community photos:** many carry a sponsor logo baked into a corner. Pass the path to
+`photoCropStyle()` (`src/lib/photos.ts`) wherever a card crops one, and add new photos to its map, so
+the logo is never sliced. Keep captions off the bottom corners.
+
+**Card actions over a stretched link:** a real second link inside the card needs `z-[3]`. Do not lift
+the whole button row, or a decorative `<span class="btn">` in it swallows the click.
+
+**Touch sizes:** `.btn-sm` and linked `.chip`s grow to 44px on coarse pointers. `.link-arrow` has a
+44px hit area built in; add `.tap-area` to other small standalone links.
+
+**Vendor prefixes:** write only the standard property (`backdrop-filter`, `mask-composite`). The
+minifier adds prefixes from `cssTarget` in `astro.config.mjs`; a hand-written `-webkit-` twin makes it
+drop the standard one, which silently removed the header blur from production builds.
+
 ## Motion
 
 All motion is wired by one inline script at the end of `BaseLayout.astro`. It only adds
@@ -104,6 +122,7 @@ visitors see everything immediately.
 | `.rise` + `style="--d:200ms"` | Load-time rise (heroes). |
 | `.rise-words > .word` + `--i` | Per-word load-time rise (PageHero does this for you). |
 | `data-count-to="40" data-count-suffix="+"` | Count-up when visible (server-render the final value as text). |
+| `.card-hover` | Hover lift. Uses `translate`, because `data-reveal` owns `transform` on the same elements. |
 | `.spotlight` | Cursor-following glow on fine pointers. |
 | `.marquee` | Infinite logo strip; duplicate the set with `aria-hidden="true"`; pauses on hover; stops under reduced motion. |
 | `.scroll-progress` | Top reading-progress bar (CSS scroll-timeline, no JS). |

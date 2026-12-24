@@ -130,9 +130,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <div slot="media" class="press-glance card-lv spotlight overflow-hidden p-2">
       <div class="rounded-[1.4rem] bg-muted/60 p-6 sm:p-8">
         <p class="eyebrow no-rule">The library at a glance</p>
-        <dl class="mt-6 grid grid-cols-3 gap-4">
+        <dl class="mt-6 grid gap-4 min-[27rem]:grid-cols-3">
           {glance.map((stat) => (
-            <div class="flex flex-col-reverse gap-2">
+            <div class="flex flex-row-reverse items-baseline justify-between gap-2 min-[27rem]:flex-col-reverse min-[27rem]:items-start">
               <dt class="font-mono text-[0.75rem] uppercase tracking-[0.12em] text-muted-foreground">{stat.label}</dt>
               <dd class="stat-num text-foreground" data-count-to={stat.value}>{stat.value}</dd>
             </div>
@@ -301,9 +301,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
 <style>
   .press-index {
     top: 4rem;
-    background: color-mix(in oklab, var(--background) 82%, transparent);
+    background: color-mix(in oklab, var(--background) 90%, transparent);
     backdrop-filter: saturate(1.6) blur(18px);
-    -webkit-backdrop-filter: saturate(1.6) blur(18px);
   }
   @media (min-width: 1024px) {
     .press-index {
@@ -340,7 +339,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     color: var(--background);
   }
   .press-chip-count {
-    opacity: 0.55;
+    opacity: 0.85;
   }
 
   /* Anchored sections clear the sticky header + index bar. */

@@ -150,7 +150,7 @@
   - Button: "Learn more" (links to /company/canary-foundation).
 - Card: "Canary Center at Stanford"
   - Description: "A world-class research facility focused on minimally invasive diagnostics and imaging strategies for detecting cancers at curable stages."
-  - Image alt text: "Exterior of the Canary Center at Stanford with modern glass architecture".
+  - Image alt text: "Canary Center at Stanford team meeting around a conference table".
   - Button: "Learn more" (links to /company/stanford).
 - Card: "Canary Challenge"
   - Description: "An annual fully supported bike ride whose proceeds benefited the Stanford Cancer Institute and Canary Center to advance cancer research and supportive care."

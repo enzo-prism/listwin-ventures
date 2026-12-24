@@ -26,21 +26,23 @@ const external = isExternalUrl(linkUrl);
     <p class="text-[0.95rem] leading-relaxed text-muted-foreground">{item.summary}</p>
     {photo.kind === 'hosted' && (
       <p class="text-xs text-muted-foreground">
-        {photo.credit} (
-        <a class="inline-link" href={photo.licenseUrl} target="_blank" rel="noopener noreferrer">{photo.licenseLabel}</a>
-        ) via{' '}
+        {photo.credit}{' '}
+        (<a class="inline-link" href={photo.licenseUrl} target="_blank" rel="noopener noreferrer">{photo.licenseLabel}</a>)
+        via{' '}
         <a class="inline-link" href={photo.sourceUrl} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
       </p>
     )}
     {photo.kind === 'external' && <p class="text-xs text-muted-foreground">Photo is hosted by the original publisher.</p>}
-    <a
-      class="btn btn-secondary btn-sm mt-auto self-start"
-      href={linkUrl}
-      target={external ? '_blank' : undefined}
-      rel={external ? 'noopener noreferrer' : undefined}
-    >
-      {linkLabel}
-      <Icon name={external ? 'arrow-up-right' : 'arrow-right'} size={14} class="arrow-diag" />
-    </a>
+    <div class="mt-auto pt-3">
+      <a
+        class="btn btn-secondary btn-sm"
+        href={linkUrl}
+        target={external ? '_blank' : undefined}
+        rel={external ? 'noopener noreferrer' : undefined}
+      >
+        {linkLabel}
+        <Icon name={external ? 'arrow-up-right' : 'arrow-right'} size={14} class="arrow-diag" />
+      </a>
+    </div>
   </div>
 </article>

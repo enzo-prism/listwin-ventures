@@ -9,6 +9,7 @@ import { boardAssets, heroAssets, investmentAssets, type VisualAsset } from '../
 import { getDetailPath, getEntityDetails, type EntityDetail } from '../data/entityDetails';
 import { getExploitPath } from '../data/exploitDetails';
 import { getPressItems, isExternalUrl, type PressItem } from '../data/press';
+import { photoCropStyle } from '../lib/photos';
 import { darkPlateLogoIds } from '../lib/logos';
 
 const profileSchema = {
@@ -181,7 +182,7 @@ const singleFocus = focusCards.length === 1;
 
 const interviews = [
   {
-    kicker: 'Caltech Heritage Project · 2025',
+    kicker: 'Caltech Heritage Project\u00a0·\u00a02025',
     title: 'Caltech Heritage Project Oral History',
     body: 'Four sessions with Don Listwin on leadership, investing, and building systems for early cancer detection.',
     href: '/oral-history-caltech',
@@ -189,7 +190,7 @@ const interviews = [
     meta: '4 episodes · Audio + transcript',
   },
   {
-    kicker: 'Computer History Museum · 2018',
+    kicker: 'Computer History Museum\u00a0·\u00a02018',
     title: 'Oral History of Don Listwin',
     body: 'The Computer History Museum oral history covering Cisco’s growth, Openwave, leadership lessons, and the Canary Foundation.',
     href: '/oral-history',
@@ -219,7 +220,7 @@ const cardMedia: Record<
   },
   'canary-center': {
     path: '/assets/uploads/2020/09/canary-center-768x457.jpg',
-    alt: 'Exterior of the Canary Center at Stanford with modern glass architecture',
+    alt: 'Canary Center at Stanford team meeting around a conference table',
   },
   'canary-challenge': {
     path: '/assets/uploads/2020/09/canary-challenge-768x608.jpg',
@@ -399,7 +400,7 @@ const exploitThemes = [
     <div class="grid-lines" aria-hidden="true"></div>
     <div class="container-lv relative z-10 grid items-center gap-14 pb-20 pt-10 sm:pt-16 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[1.15fr_0.85fr] lg:gap-10 lg:pb-24 lg:pt-8">
       <div>
-        <a href="#focus" class="chip chip-live rise transition-colors hover:border-primary/40 hover:text-foreground" style="--d:0ms">
+        <a href="#focus" class="chip chip-live rise transition-colors max-[22.5rem]:tracking-normal hover:border-primary/40 hover:text-foreground" style="--d:0ms">
           Now: AI robotics in agriculture
         </a>
         <p class="eyebrow rise mt-8" style="--d:80ms">
@@ -559,21 +560,21 @@ const exploitThemes = [
               </h3>
               <p class="mt-4 max-w-md text-[1rem] leading-relaxed text-muted-foreground">{card.description}</p>
               {card.facts && (
-                <dl class="mt-8 grid grid-cols-3 gap-3 border-t border-border pt-6 sm:gap-4">
+                <dl class="mt-8 grid grid-cols-3 gap-2 border-t min-[22.5rem]:gap-3 border-border pt-6 sm:gap-4">
                   {card.facts.map((fact) => (
-                    <div class="flex flex-col-reverse">
-                      <dt class="mt-2 text-[0.8rem] leading-snug text-muted-foreground">{fact.label}</dt>
-                      <dd class="whitespace-nowrap font-display text-[1.35rem] leading-none tracking-[-0.01em] sm:text-[1.9rem]">{fact.value}</dd>
+                    <div class="flex min-w-0 flex-col-reverse justify-end">
+                      <dt class="mt-2 text-xs leading-snug min-[22.5rem]:text-[0.8rem] text-muted-foreground">{fact.label}</dt>
+                      <dd class="whitespace-nowrap font-display text-[1.15rem] leading-none tracking-[-0.01em] min-[22.5rem]:text-[1.35rem] sm:text-[1.9rem] lg:text-[1.6rem] xl:text-[1.9rem]">{fact.value}</dd>
                     </div>
                   ))}
                 </dl>
               )}
-              <div class="relative z-[3] mt-8 flex flex-wrap items-center gap-3">
+              <div class="mt-8 flex flex-wrap items-center gap-3">
                 <span class="btn btn-primary btn-sm" aria-hidden="true">
                   {card.linkLabel}
                   <Icon name="arrow-right" size={15} class="arrow" />
                 </span>
-                <a href={card.secondary.href} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                <a href={card.secondary.href} target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm z-[3]">
                   {card.secondary.label}
                   <Icon name="arrow-up-right" size={14} class="arrow-diag" />
                 </a>
@@ -602,7 +603,7 @@ const exploitThemes = [
                 <a href={card.href} class="stretched-link">{card.title}</a>
               </h3>
               <p class="mt-4 max-w-md text-[0.98rem] leading-relaxed text-white/80">{card.description}</p>
-              <div class="relative z-[3] mt-7 flex flex-wrap items-center gap-3">
+              <div class="mt-7 flex flex-wrap items-center gap-3">
                 <span class="btn btn-sm bg-white text-neutral-950 group-hover:bg-white/90" aria-hidden="true">
                   {card.linkLabel}
                   <Icon name="arrow-right" size={15} class="arrow" />
@@ -611,7 +612,7 @@ const exploitThemes = [
                   href={card.secondary.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="btn btn-sm border-white/30 text-white backdrop-blur-sm hover:bg-white/10"
+                  class="btn btn-sm z-[3] border-white/30 text-white backdrop-blur-sm hover:bg-white/10"
                 >
                   {card.secondary.label}
                   <Icon name="arrow-up-right" size={14} class="arrow-diag" />
@@ -674,7 +675,7 @@ const exploitThemes = [
           faculty member in Radiology at <a href={linkTargets.stanford}>Stanford Medicine</a>.
         </p>
         <p>
-          From 2018–2021, I served as CEO of <a href={linkTargets.rapidai}>RapidAI</a>— the worldwide leader in cerebrovascular
+          From 2018–2021, I served as CEO of <a href={linkTargets.rapidai}>RapidAI</a>—the worldwide leader in cerebrovascular
           imaging analysis, delivering the proven software tools that healthcare professionals around the world use to successfully
           identify and treat more stroke patients than ever before.
         </p>
@@ -697,10 +698,10 @@ const exploitThemes = [
     <div class="container-lv">
       <SectionHeading eyebrow="The journey" title="Milestones, <em>1980</em> to now">
         <div class="timeline-controls hidden gap-2 md:flex" data-timeline-controls hidden>
-          <button type="button" class="grid size-11 place-items-center rounded-full border border-border bg-card transition hover:bg-muted" data-timeline-prev aria-label="Previous milestones">
+          <button type="button" class="grid size-11 place-items-center rounded-full border border-border bg-card transition enabled:hover:bg-muted disabled:cursor-default disabled:opacity-40" data-timeline-prev aria-label="Previous milestones" disabled>
             <Icon name="arrow-left" size={17} />
           </button>
-          <button type="button" class="grid size-11 place-items-center rounded-full border border-border bg-card transition hover:bg-muted" data-timeline-next aria-label="Next milestones">
+          <button type="button" class="grid size-11 place-items-center rounded-full border border-border bg-card transition enabled:hover:bg-muted disabled:cursor-default disabled:opacity-40" data-timeline-next aria-label="Next milestones">
             <Icon name="arrow-right" size={17} />
           </button>
         </div>
@@ -787,7 +788,14 @@ const exploitThemes = [
               <span aria-hidden="true">·</span>
               {group.note}
             </p>
-            <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 xl:grid-cols-4" data-reveal-stagger="45">
+            <!-- Rows of four stay 2×2 or 4×1 so no tile is left alone on a second line. -->
+            <div
+              class:list={[
+                'mt-6 grid grid-cols-2 gap-3 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0 xl:grid-cols-4',
+                group.items.length === 4 ? 'md:grid-cols-4 lg:grid-cols-2' : 'sm:grid-cols-3',
+              ]}
+              data-reveal-stagger="45"
+            >
               {group.items.map(({ asset, detail }) => (
                 <div data-reveal>
                   <LogoTile asset={asset} label={detail.name.replace(/\s+(logo|crest|lockup)$/i, '')} size="sm" class="h-full" />
@@ -849,11 +857,11 @@ const exploitThemes = [
                     data-reveal
                     class:list={[
                       'group card-lv card-hover spotlight relative flex flex-col overflow-hidden p-2',
-                      featured && 'lg:col-span-2 lg:row-span-2',
+                      featured && 'sm:col-span-2 lg:col-span-4 lg:flex-row lg:items-center',
                     ]}
                   >
                     {media && (
-                      <div class:list={['media-frame rounded-[1.4rem]', featured ? 'aspect-[4/3] lg:aspect-auto lg:min-h-[22rem] lg:flex-1' : 'aspect-[4/3]']}>
+                      <div class:list={['media-frame rounded-[1.4rem]', featured ? 'aspect-[4/3] sm:aspect-[16/9] lg:aspect-[4/3] lg:w-1/2 lg:shrink-0' : 'aspect-[4/3]']}>
                         <img
                           src={media.path}
                           alt={media.alt}
@@ -861,12 +869,13 @@ const exploitThemes = [
                           height={mediaDimensions?.height ?? 576}
                           loading="lazy"
                           decoding="async"
+                          style={photoCropStyle(media.path)}
                           class="transition-transform duration-[1400ms] ease-[var(--ease-out-expo)] group-hover:scale-[1.05]"
                         />
                       </div>
                     )}
-                    <div class:list={['flex flex-col p-4 sm:p-5', !featured && 'flex-1']}>
-                      <h4 class:list={['font-medium leading-snug tracking-[-0.01em]', featured ? 'font-display text-[2rem] font-normal' : 'text-[1.1rem]']}>
+                    <div class:list={['flex flex-1 flex-col p-4 sm:p-5', featured && 'lg:max-w-lg lg:p-12']}>
+                      <h4 class:list={['font-medium leading-snug tracking-[-0.01em]', featured ? 'text-[1.1rem] sm:font-display sm:text-[2rem] sm:font-normal lg:text-[2.6rem] lg:leading-none' : 'text-[1.1rem]']}>
                         {card.link ? (
                           <a href={card.link} class="stretched-link">
                             {card.title}
@@ -902,9 +911,9 @@ const exploitThemes = [
             <img src={hostedPortrait.src} alt={hostedPortrait.alt} width="1200" height="900" loading="lazy" decoding="async" />
           </div>
           <figcaption class="mt-4 text-xs leading-relaxed text-muted-foreground">
-            {hostedPortrait.credit} (
-            <a class="inline-link" href={hostedPortrait.licenseUrl} target="_blank" rel="noopener noreferrer">{hostedPortrait.licenseLabel}</a>
-            ) via{' '}
+            {hostedPortrait.credit}{' '}
+            (<a class="inline-link" href={hostedPortrait.licenseUrl} target="_blank" rel="noopener noreferrer">{hostedPortrait.licenseLabel}</a>)
+            via{' '}
             <a class="inline-link" href={hostedPortrait.sourceUrl} target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>
           </figcaption>
         </figure>
@@ -954,8 +963,18 @@ const exploitThemes = [
     controls.hidden = false;
     const step = () => Math.max(track.clientWidth * 0.7, 280);
     const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-    controls.querySelector('[data-timeline-prev]')?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior }));
-    controls.querySelector('[data-timeline-next]')?.addEventListener('click', () => track.scrollBy({ left: step(), behavior }));
+    const prev = controls.querySelector('[data-timeline-prev]');
+    const next = controls.querySelector('[data-timeline-next]');
+    prev?.addEventListener('click', () => track.scrollBy({ left: -step(), behavior }));
+    next?.addEventListener('click', () => track.scrollBy({ left: step(), behavior }));
+    // Grey out an arrow when there is nothing left to scroll to on that side.
+    const sync = () => {
+      if (prev) prev.disabled = track.scrollLeft <= 4;
+      if (next) next.disabled = track.scrollLeft >= track.scrollWidth - track.clientWidth - 4;
+    };
+    track.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
   })();
 </script>
 
@@ -1014,8 +1033,20 @@ const exploitThemes = [
     border: 1px solid var(--border);
     background: color-mix(in oklab, var(--card) 88%, transparent);
     backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
     box-shadow: var(--shadow-lift);
+  }
+  /* On the smallest phones the badges would cover the portrait's face. */
+  @media (max-width: 26rem) {
+    .hero-badge {
+      padding: 0.4rem 0.75rem;
+      border-radius: 0.9rem;
+    }
+    .hero-badge > :first-child {
+      display: none;
+    }
+    .hero-badge.float-a {
+      top: 2%;
+    }
   }
   @media (prefers-reduced-motion: no-preference) {
     .float-a {
@@ -1084,10 +1115,12 @@ const exploitThemes = [
 
   /* Horizontal milestone track: native scroll-snap, swipe on touch, arrows on desktop. */
   .timeline-scroller {
+    /* Same gutters as .container-lv, so the first milestone lines up with the heading above. */
+    --timeline-gutter: 1.25rem;
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
-    scroll-padding-inline: max(1.25rem, calc((100vw - 80rem) / 2 + 3rem));
+    scroll-padding-inline: var(--timeline-gutter);
     scrollbar-width: none;
   }
   .timeline-scroller::-webkit-scrollbar {
@@ -1098,11 +1131,16 @@ const exploitThemes = [
     display: flex;
     gap: 0;
     width: max-content;
-    padding-inline: max(1.25rem, calc((100vw - 80rem) / 2 + 3rem));
+    padding-inline: var(--timeline-gutter);
   }
   @media (min-width: 640px) {
-    .timeline-list {
-      padding-inline: max(2rem, calc((100vw - 80rem) / 2 + 3rem));
+    .timeline-scroller {
+      --timeline-gutter: 2rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .timeline-scroller {
+      --timeline-gutter: max(3rem, calc((100vw - 80rem) / 2 + 3rem));
     }
   }
   .timeline-list::before {

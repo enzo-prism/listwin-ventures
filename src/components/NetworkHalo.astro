@@ -59,7 +59,8 @@ const packets = [0, 3, 7, 11, 14, 18].map((linkIndex, index) => ({
   </g>
   <g class="halo-packets">
     {packets.map((packet) => (
-      <circle r="3.2">
+      <circle r="3.2" opacity="0">
+        <set attributeName="opacity" to="1" begin={`${packet.begin}s`} />
         <animateMotion dur={`${packet.dur}s`} begin={`${packet.begin}s`} repeatCount="indefinite" path={packet.path} />
       </circle>
     ))}

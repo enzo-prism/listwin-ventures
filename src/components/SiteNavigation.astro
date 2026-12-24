@@ -69,10 +69,12 @@ const groupIsCurrent = (item: NavMenu) =>
             {item.label}
             <Icon name="chevron-down" size={14} class="nav-caret text-foreground/40 transition-transform duration-300" />
           </button>
-          <div class="nav-panel absolute right-0 top-full pt-3">
+          <!-- The wide Investments panel hangs further right on small desktops, or its first column
+               would run off the left edge of the screen. -->
+          <div class:list={['nav-panel absolute top-full pt-3', wide ? '-right-32 xl:right-0' : 'right-0']}>
             <div
               class:list={[
-                'nav-card rounded-3xl border border-border bg-card p-2 shadow-[var(--shadow-panel)]',
+                'nav-card max-h-[calc(100dvh-6rem)] overflow-y-auto overscroll-contain rounded-3xl border border-border bg-card p-2 shadow-[var(--shadow-panel)]',
                 wide ? 'grid w-max max-w-[min(760px,calc(100vw-4rem))] grid-cols-3 gap-1' : 'w-80',
               ]}
             >
@@ -118,7 +120,7 @@ const groupIsCurrent = (item: NavMenu) =>
   <!-- Mobile: native <details> drawer + <details> accordions. Fully functional with JS disabled. -->
   <details class="mobile-drawer lg:hidden">
     <summary
-      class="inline-flex h-10 cursor-pointer list-none items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-medium text-foreground [&::-webkit-details-marker]:hidden"
+      class="inline-flex h-10 pointer-coarse:h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-border bg-card px-4 text-sm font-medium text-foreground [&::-webkit-details-marker]:hidden"
       aria-controls="mobile-navigation-panel"
     >
       <Icon name="menu" size={16} class="drawer-open-icon" />
@@ -138,7 +140,7 @@ const groupIsCurrent = (item: NavMenu) =>
         </span>
         <button
           type="button"
-          class="hidden size-10 items-center justify-center rounded-full border border-border bg-card text-foreground transition hover:bg-muted"
+          class="hidden size-11 items-center justify-center rounded-full border border-border bg-card text-foreground transition hover:bg-muted"
           aria-label="Close navigation menu"
           data-mobile-close
         >
@@ -176,7 +178,7 @@ const groupIsCurrent = (item: NavMenu) =>
                         <a
                           href={leaf.href}
                           aria-current={isCurrent(leaf.href) ? 'page' : undefined}
-                          class="flex items-center gap-3 rounded-xl px-2 py-2 text-[0.95rem] text-foreground/80 transition-colors hover:bg-muted hover:text-foreground aria-[current=page]:text-primary"
+                          class="flex items-center min-h-11 gap-3 rounded-xl px-2 py-2 text-[0.95rem] text-foreground/80 transition-colors hover:bg-muted hover:text-foreground aria-[current=page]:text-primary"
                         >
                           {leaf.icon && <Icon name={leaf.icon} size={16} class="text-muted-foreground" />}
                           {leaf.label}
@@ -254,7 +256,6 @@ const groupIsCurrent = (item: NavMenu) =>
     display: block;
     background: color-mix(in oklab, var(--foreground) 22%, transparent);
     backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
     z-index: 45;
     animation: lv-fade-in 300ms ease;
   }
@@ -268,7 +269,6 @@ const groupIsCurrent = (item: NavMenu) =>
      Chromium. Temporarily remove the sticky header blur so the open drawer and backdrop
      are fixed to the viewport instead of being clipped to the header. */
   :global(header:has(.mobile-drawer[open])) {
-    -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
     z-index: 60;
   }
@@ -373,7 +373,7 @@ const groupIsCurrent = (item: NavMenu) =>
         trigger.setAttribute('aria-expanded', 'false');
         trigger.setAttribute('aria-label', 'Open navigation menu');
       }
-      if (closeButton) closeButton.classList.remove('hidden');
+      if (closeButton) closeButton.classList.replace('hidden', 'inline-flex');
 
       const focusableSelector = [
         'a[href]',

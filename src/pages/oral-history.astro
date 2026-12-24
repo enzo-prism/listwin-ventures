@@ -91,7 +91,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     <div class="container-lv relative z-10 pb-16 pt-14 sm:pb-24 sm:pt-20 lg:pt-24">
       <nav aria-label="Breadcrumb" class="rise mb-8" style="--d:0ms">
         <ol class="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
-          <li class="inline-flex items-center gap-1.5"><a href="/press" class="transition-colors hover:text-foreground">Press</a></li>
+          <li class="inline-flex items-center gap-1.5"><a href="/press" class="tap-area transition-colors hover:text-foreground">Press</a></li>
           <li class="inline-flex items-center gap-1.5">
             <Icon name="chevron-right" size={14} class="opacity-50" />
             <span aria-current="page" class="text-foreground/80">Oral history (2018)</span>
@@ -120,7 +120,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         </div>
       </div>
 
-      <div class="rise mt-8 flex flex-col gap-6 border-t border-border pt-7 lg:flex-row lg:items-center lg:justify-between" style="--d:460ms">
+      <div class="rise mt-8 flex flex-col gap-6 border-t border-border pt-7 xl:flex-row xl:items-center xl:justify-between" style="--d:460ms">
         <dl class="grid grid-cols-2 gap-x-8 gap-y-4 sm:flex sm:flex-wrap sm:gap-x-10">
           {sessionMeta.map((item) => (
             <div>
@@ -173,11 +173,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
       <ol class="oh-chapter-list divide-y divide-border border-y border-border" data-reveal-stagger="70">
         {summarySections.map((section, index) => (
           <li id={`chapter-${index + 1}`} class="oh-chapter grid gap-5 py-9 sm:grid-cols-[5.5rem_minmax(0,1fr)] sm:gap-8 sm:py-11" data-reveal>
-            <div class="flex items-center gap-4 sm:block">
+            <div class="flex items-center gap-4 sm:flex-col sm:items-start sm:gap-5">
               <span class="font-display text-5xl leading-none tracking-[-0.03em] text-foreground/25 sm:text-6xl" aria-hidden="true">
                 {pad(index + 1)}
               </span>
-              <span class="inline-flex size-10 items-center justify-center rounded-full bg-accent text-accent-foreground sm:mt-5" aria-hidden="true">
+              <span class="inline-flex size-10 items-center justify-center rounded-full bg-accent text-accent-foreground" aria-hidden="true">
                 <Icon name={section.icon} size={18} />
               </span>
             </div>
@@ -288,7 +288,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     pointer-events: none;
     mask-image: linear-gradient(to top, #000, transparent 85%), linear-gradient(90deg, transparent, #000 40%);
     mask-composite: intersect;
-    -webkit-mask-composite: source-in;
   }
   .oh-more-wave span {
     flex: 1 1 0;

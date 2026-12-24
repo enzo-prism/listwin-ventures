@@ -45,7 +45,7 @@ const hasMedia = Astro.slots.has('media');
               <li class="inline-flex items-center gap-1.5">
                 {index > 0 && <Icon name="chevron-right" size={14} class="opacity-50" />}
                 {crumb.href ? (
-                  <a href={crumb.href} class="transition-colors hover:text-foreground">{crumb.label}</a>
+                  <a href={crumb.href} class="tap-area transition-colors hover:text-foreground">{crumb.label}</a>
                 ) : (
                   <span aria-current="page" class="text-foreground/80">{crumb.label}</span>
                 )}
