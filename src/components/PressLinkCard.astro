@@ -50,8 +50,7 @@ const titleClass = variant === 'featured' ? 'display-sm' : 'text-xl font-medium 
       {kindLabel}
     </span>
     <p class="font-mono text-[0.75rem] uppercase tracking-[0.1em] text-muted-foreground">
-      {item.publisher}
-      {published ? ` · ${published}` : ''}
+      {item.publisher}{published && <Fragment>&nbsp;· <span class="whitespace-nowrap">{published}</span></Fragment>}
     </p>
   </div>
 
@@ -80,7 +79,7 @@ const titleClass = variant === 'featured' ? 'display-sm' : 'text-xl font-medium 
         <span class="rounded-full bg-muted px-2.5 py-1 text-[0.75rem] font-medium text-muted-foreground">{tag}</span>
       ))}
     </div>
-    <span class="inline-flex items-center gap-1.5 text-sm font-medium text-foreground/80 transition-colors group-hover:text-primary" aria-hidden="true">
+    <span class="ml-auto inline-flex items-center gap-1.5 text-sm font-medium text-foreground/80 transition-colors group-hover:text-primary" aria-hidden="true">
       {resolvedCtaLabel}
       <Icon name={external ? 'arrow-up-right' : 'arrow-right'} size={15} class="transition-transform duration-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
     </span>

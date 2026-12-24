@@ -19,6 +19,12 @@ export default defineConfig({
     defaultStrategy: 'hover'
   },
   vite: {
-    plugins: [tailwindcss()]
+    plugins: [tailwindcss()],
+    build: {
+      // Lets the CSS minifier add the vendor prefixes these browsers need. Write only the standard
+      // property in source: next to a hand-written -webkit-backdrop-filter, the minifier kept just
+      // one of the pair, and Chrome and Firefox lost the frosted header.
+      cssTarget: ['chrome111', 'edge111', 'firefox114', 'safari16.4', 'ios16.4']
+    }
   }
 });

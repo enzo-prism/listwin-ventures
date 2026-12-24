@@ -231,7 +231,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
       {keyFacts.map((fact, index) => (
         <div class="fact">
           <div class="flex flex-col" data-reveal style={`--reveal-delay:${index * 70}ms`}>
-          <dt class="order-2 mt-3 max-w-[16rem] text-sm leading-snug text-muted-foreground">{fact.label}</dt>
+          <dt class="order-2 mt-3 max-w-[16rem] hyphens-auto text-sm leading-snug text-muted-foreground">{fact.label}</dt>
           <dd class="order-1 stat-num">
             {fact.count !== undefined ? (
               <span
@@ -362,7 +362,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     />
     <div class="mt-14 grid gap-5 md:grid-cols-3" data-reveal-stagger="90">
       {supportStack.map((item) => (
-        <article class="card-lv card-hover spotlight flex flex-col p-7 sm:p-9" data-reveal>
+        <article class="card-lv card-hover spotlight flex flex-col p-7 lg:p-9" data-reveal>
           <span class="icon-well" aria-hidden="true">
             <Icon name={item.icon} size={20} strokeWidth={1.75} />
           </span>

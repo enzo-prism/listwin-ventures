@@ -29,7 +29,7 @@ const Tag = resolvedHref ? 'a' : 'div';
   rel={external ? 'noopener noreferrer' : undefined}
   class={`logo-tile group spotlight card-lv card-hover relative flex flex-col gap-3 overflow-hidden p-2 ${className}`.trim()}
 >
-  <span class:list={['logo-plate relative z-0 w-full px-6', plateHeight, darkPlateLogoIds.has(asset.id) && 'is-dark']}>
+  <span class:list={['logo-plate relative z-0 w-full px-3 sm:px-6', plateHeight, darkPlateLogoIds.has(asset.id) && 'is-dark']}>
     <img
       src={asset.path}
       alt={asset.alt}
@@ -37,19 +37,19 @@ const Tag = resolvedHref ? 'a' : 'div';
       height="128"
       loading="lazy"
       decoding="async"
-      class:list={['w-auto max-w-[78%] transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]', imgHeight]}
+      class:list={['w-auto max-w-full transition-transform duration-700 ease-[var(--ease-out-expo)] group-hover:scale-[1.04]', imgHeight]}
     />
   </span>
-  <span class="flex items-center justify-between gap-2 px-3 pb-2">
-    <span class="min-w-0">
-      <span class="line-clamp-2 block text-[0.95rem] font-medium leading-snug text-foreground">{label ?? asset.name}</span>
-      {sublabel && <span class="block truncate text-xs text-muted-foreground">{sublabel}</span>}
+  <span class="flex items-center justify-between gap-2 px-2 pb-2 sm:px-3">
+    <span class="min-w-0 [overflow-wrap:anywhere]">
+      <span class="block text-[0.9rem] sm:text-[0.95rem] font-medium leading-snug text-foreground">{label ?? asset.name}</span>
+      {sublabel && <span class="mt-0.5 block text-xs leading-snug text-muted-foreground">{sublabel}</span>}
     </span>
     {resolvedHref && (
       <Icon
         name={external ? 'arrow-up-right' : 'arrow-right'}
         size={16}
-        class="shrink-0 text-muted-foreground transition-all duration-500 group-hover:translate-x-0.5 group-hover:text-primary"
+        class="hidden shrink-0 text-muted-foreground transition-all sm:block duration-500 group-hover:translate-x-0.5 group-hover:text-primary"
       />
     )}
   </span>

@@ -194,7 +194,7 @@ const relatedLinks = [
     <div class="container-lv relative z-10 pb-16 pt-14 sm:pb-24 sm:pt-20 lg:pt-24">
       <nav aria-label="Breadcrumb" class="rise mb-8" style="--d:0ms">
         <ol class="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
-          <li class="inline-flex items-center gap-1.5"><a href="/press" class="transition-colors hover:text-foreground">Press</a></li>
+          <li class="inline-flex items-center gap-1.5"><a href="/press" class="tap-area transition-colors hover:text-foreground">Press</a></li>
           <li class="inline-flex items-center gap-1.5">
             <Icon name="chevron-right" size={14} class="opacity-50" />
             <span aria-current="page" class="text-foreground/80">Oral history (2025)</span>
@@ -266,7 +266,7 @@ const relatedLinks = [
 
   <!-- Episodes + transcript rail -->
   <section id="episodes" class="ch-anchor container-lv section-lv">
-    <div class="grid gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,2fr)] lg:gap-14">
+    <div class="grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,2fr)] lg:gap-14">
       <aside class="ch-rail" aria-labelledby="full-transcript-title">
         <div id="full-transcript" class="ch-anchor" data-reveal>
           <p class="eyebrow">Listen + download</p>
@@ -282,12 +282,12 @@ const relatedLinks = [
               </div>
             </div>
             <div class="mt-5 grid gap-2">
-              <a class="btn btn-primary btn-sm justify-between" href={transcriptPdfUrl} target="_blank" rel="noopener noreferrer">
+              <a class="btn btn-primary btn-sm justify-between whitespace-normal" href={transcriptPdfUrl} target="_blank" rel="noopener noreferrer">
                 Download full transcript (PDF)
                 <Icon name="arrow-up-right" size={14} class="arrow-diag" />
               </a>
               {showTranscriptTxt && (
-                <a class="btn btn-secondary btn-sm justify-between" href={transcriptTxtUrl}>
+                <a class="btn btn-secondary btn-sm justify-between whitespace-normal" href={transcriptTxtUrl}>
                   Download full transcript (TXT)
                   <Icon name="download" size={14} />
                 </a>
@@ -308,10 +308,10 @@ const relatedLinks = [
         </div>
       </aside>
 
-      <ol class="grid gap-5 sm:gap-6" data-reveal-stagger="90">
+      <ol class="grid grid-cols-[minmax(0,1fr)] gap-5 sm:gap-6" data-reveal-stagger="90">
         {episodeCards.map((episode) => (
           <li id={episode.anchor} class="ch-anchor" data-reveal>
-            <article class="ch-episode card-lv card-hover spotlight relative overflow-hidden p-6 sm:p-8 lg:p-10" data-episode>
+            <article class="ch-episode card-lv card-hover spotlight relative overflow-hidden p-4 min-[25rem]:p-6 sm:p-8 lg:p-10" data-episode>
               <div class="relative z-[2] grid gap-6 sm:grid-cols-[5.5rem_minmax(0,1fr)] sm:gap-8">
                 <div class="flex items-center justify-between gap-4 sm:block">
                   <span class="ch-num font-display block text-[3.75rem] leading-[0.85] tracking-[-0.04em] text-foreground/20 sm:text-[5.25rem]" aria-hidden="true">
@@ -322,10 +322,11 @@ const relatedLinks = [
 
                 <div class="min-w-0">
                   <p class="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[0.75rem] uppercase tracking-[0.14em] text-muted-foreground">
-                    <span>{episode.title.split('—')[0].trim()}</span>
-                    <span aria-hidden="true" class="opacity-40">/</span>
-                    {episode.iso ? <time datetime={episode.iso}>{episode.dateLabel}</time> : <span>{episode.dateLabel}</span>}
-                    <span aria-hidden="true" class="opacity-40">/</span>
+                    <!-- Each divider travels with the item before it, so a wrapped line never starts with one. -->
+                    <span class="whitespace-nowrap">{episode.title.split('—')[0].trim()}<span aria-hidden="true" class="ml-3 opacity-40">/</span></span>
+                    <span class="whitespace-nowrap">
+                      {episode.iso ? <time datetime={episode.iso}>{episode.dateLabel}</time> : <span>{episode.dateLabel}</span>}<span aria-hidden="true" class="ml-3 opacity-40">/</span>
+                    </span>
                     <span><span class="sr-only">Runtime: </span>{episode.runtime}</span>
                   </p>
                   <h3 class="display-sm mt-3">{episode.subtitle}</h3>
@@ -392,7 +393,7 @@ const relatedLinks = [
         <h2 class="display-sm mt-4">Related links</h2>
       </div>
     </div>
-    <ul class="mt-8 grid gap-4 md:grid-cols-3" data-reveal-stagger="80">
+    <ul class="mt-8 grid gap-4 lg:grid-cols-3" data-reveal-stagger="80">
       {relatedLinks.map((link) => (
         <li data-reveal>
           <a href={link.href} class="group card-lv card-hover spotlight flex h-full items-center gap-4 p-5 sm:p-6">

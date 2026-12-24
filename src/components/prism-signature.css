@@ -54,6 +54,11 @@
   border-radius: 28%;
 }
 
+/* The mark is black, so give its tile an edge on the dark theme. */
+.dark .prism-byline .prism-mark {
+  box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 45%, transparent);
+}
+
 .prism-byline strong {
   font: 600 1.08em/1.35 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   letter-spacing: -0.025em;
